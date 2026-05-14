@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Camera em Letras</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" aria-label="Camera convertida em letras">
+        <video id="camera" playsinline muted></video>
+        <canvas id="asciiCanvas"></canvas>
+        <div id="emptyState" class="empty-state">
+          <h1>Camera em Letras</h1>
+          <p>Ao vivo, direto da webcam, desenhado com caracteres.</p>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Controles">
+        <div class="panel-heading">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">pronto</span>
+        </div>
+
+        <button id="startButton" class="primary-button" type="button">Iniciar camera</button>
+        <button id="stopButton" class="secondary-button" type="button" disabled>Desativar camera</button>
+
+        <div class="control-grid">
+          <label>
+            Densidade
+            <input id="density" type="range" min="5" max="16" value="9" />
+          </label>
+
+          <label>
+            Contraste
+            <input id="contrast" type="range" min="70" max="170" value="118" />
+          </label>
+
+          <label>
+            Brilho
+            <input id="brightness" type="range" min="-60" max="60" value="0" />
+          </label>
+
+          <label>
+            Caracteres
+            <select id="charset">
+              <option value="letters">A-Z</option>
+              <option value="binary">0 e 1</option>
+              <option value="dense">ASCII denso</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="resetAdjustments" class="secondary-button" type="button">Resetar ajustes</button>
+
+        <div class="toggles">
+          <label>
+            <input id="colorMode" type="checkbox" checked />
+            cor original
+          </label>
+          <label>
+            <input id="mirrorMode" type="checkbox" checked />
+            espelho
+          </label>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
